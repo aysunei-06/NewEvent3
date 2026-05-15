@@ -1,0 +1,53 @@
+﻿@model Speakers
+
+@{
+    Layout = "_Layout";
+}
+<div class="container-fluid mt-4">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Edit Speaker Information</h6>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ImageUrl" />
+
+                <div class="row">
+                    <div class="col-md-4 text-center border-right">
+                        <div class="p-3">
+                            <label class="d-block">Current Image</label>
+                            <img src="~/assets/images/@Model.ImageUrl" class="img-thumbnail shadow-sm" style="width: 200px; height: 200px; object-fit: cover;" />
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="form-group mb-3">
+                            <label asp-for="FullName" class="font-weight-bold">Full Name</label>
+                            <input asp-for="FullName" class="form-control" placeholder="Enter full name" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Designation" class="font-weight-bold">Designation</label>
+                            <input asp-for="Designation" class="form-control" placeholder="Enter position" />
+                            <span asp-validation-for="Designation" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Image" class="font-weight-bold">Change Profile Photo</label>
+                            <input asp-for="Image" type="file" class="form-control-file border p-1 w-100" accept="image/*" />
+                            <small class="text-muted">Leave empty to keep the current image.</small>
+                            <span asp-validation-for="Image" class="text-danger"></span>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-top">
+                            <button type="submit" class="btn btn-primary shadow-sm">Save Changes</button>
+                            <a asp-action="Index" class="btn btn-secondary shadow-sm">Back to List</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

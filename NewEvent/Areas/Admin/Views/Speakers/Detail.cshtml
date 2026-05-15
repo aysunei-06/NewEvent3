@@ -1,0 +1,46 @@
+﻿@model Speakers
+
+
+@{
+    Layout = "_Layout";
+}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Speaker Profile Details</h6>
+        </div>
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center">
+                    <img src="~/assets/images/@Model.ImageUrl"
+                         class="rounded-circle shadow"
+                         style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #4e73df;" />
+                </div>
+                <div class="col-md-9">
+                    <h2 class="text-gray-800">@Model.FullName</h2>
+                    <h5 class="text-primary font-italic mb-4">@Model.Designation</h5>
+                    
+                    <div class="row">
+                        <div class="col-sm-3 font-weight-bold">Speaker ID:</div>
+                        <div class="col-sm-9">#@Model.Id</div>
+                    </div>
+                    <hr />
+                    <div class="row">
+                        <div class="col-sm-3 font-weight-bold">Status:</div>
+                        <div class="col-sm-9"><span class="badge badge-success">Active</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-3 border-top text-right">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="fas fa-edit"></i> Edit This Profile
+                </a>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

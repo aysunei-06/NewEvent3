@@ -1,0 +1,73 @@
+﻿@model List<Speakers>
+
+@{
+    int Count = 0;
+    Layout = "_Layout"; 
+}
+
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h4 class="card-title">Speakers Table</h4>
+                <div class="d-flex justify-content-between mb-3">
+                    <p class="card-description">
+                        Manage speakers list using <code>.table-striped</code>
+                    </p>
+                    <a asp-action="Create" class="btn btn-success btn-icon-split">
+                        <span class="text">Add New Speaker</span>
+                    </a>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Image</th>
+                                <th>Full Name</th>
+                                <th>Designation</th>
+                                <th class="text-center">Settings</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (Speakers speaker in Model)
+                            {
+                                Count++;
+                                <tr>
+                                    <td class="align-middle">
+                                        @Count
+                                    </td>
+                                    <td class="py-1">
+                                        <img src="~/assets/images/@speaker.ImageUrl"
+                                             alt="@speaker.FullName"
+                                             style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                                    </td>
+                                    <td class="align-middle">
+                                        @speaker.FullName
+                                    </td>
+                                    <td class="align-middle">
+                                        @speaker.Designation
+                                    </td>
+                                    <td class="align-middle text-center">
+                                        <a asp-action="Update" asp-route-id="@speaker.Id" class="btn btn-primary btn-sm" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a asp-action="Detail" asp-route-id="@speaker.Id" class="btn btn-info btn-sm" title="Details">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@speaker.Id" method="post">
+                                            <button type="submit" class="btn btn-danger btn-sm" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
